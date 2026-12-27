@@ -164,7 +164,7 @@ jobs:
       # Keep the newest three builds. The docs stay as they are.
       - name: Make the index
         env:
-          FAILED: ${{ contains(needs.*.result, 'failure') }}
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
           BUILT: ${{ needs.look.outputs.commit }}
         run: |
           mkdir -p old new
